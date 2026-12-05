@@ -1,0 +1,20 @@
+{
+  // main и preload — Node-часть Electron. CommonJS: preload в песочнице
+  // (sandbox: true) не умеет ES-модули, а main проще держать в том же виде.
+  "compilerOptions": {
+    "target": "ES2023",
+    // nodenext + package.json без "type": "module" = вывод CommonJS
+    // (node10 в TypeScript 7 убран)
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "outDir": "out",
+    "rootDir": "src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "sourceMap": false
+  },
+  "include": ["src/main/**/*.ts", "src/preload/**/*.ts", "src/shared/**/*.ts"]
+}

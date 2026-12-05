@@ -1,0 +1,44 @@
+# Всё, что ставится во встроенный Python (build/runtime/python) и едет в exe.
+# Ставит build/make_runtime.py (шаг deps). Для тестов — requirements-dev.txt.
+
+# --- ядро agent-rag (Telegram-бот в десктопе не нужен — aiogram не ставим) ---
+openai>=3.16
+# openai 3.x ходит в сеть через httpx2; импортируем его сами (тип клиента, тесты)
+httpx2>=2.13
+pydantic>=2.7
+pydantic-settings>=2.7
+chromadb>=1.0
+pyyaml>=6.0
+fastapi>=0.115
+uvicorn>=0.30
+
+# --- docling: разбор вложений ---
+# docling-slim — тот же docling, но по модулям: берём PDF, офисные форматы, HTML,
+# Markdown и локальные модели (разметка страницы, таблицы). Без аудио, видео,
+# e-mail и прочего. На Windows torch из PyPI — сборка для процессора, без CUDA.
+# Почему не без torch — Dev/MEASUREMENTS.md, «docling без torch».
+docling-slim[convert-core,format-pdf,format-office,format-web,format-markdown,models-local]==2.130.0
+# docling-slim 2.130 импортирует packaging, но не объявляет его зависимостью
+packaging
+# фото с iPhone приходят в HEIC — Pillow и docling без этого плагина его не открывают
+pillow-heif
+
+# --- голос: GigaAM (этап 7) ---
+# Сам gigaam ставится отдельно, без своих зависимостей — requirements-gigaam.txt
+# (он жёстко требует onnxruntime 1.23, а docling — наш 1.30; путь через torch
+# onnxruntime не использует). Здесь — то, что ему нужно и чего в среде нет.
+# torchaudio — только MelSpectrogram; 2.11 с нашим torch 2.14 проверен замером.
+torchaudio==2.11.0
+hydra-core==1.3.*
+omegaconf==2.3.*
+sentencepiece
+# WAV из окна читаем сами (без ffmpeg, которым GigaAM читает файлы)
+soundfile
+
+# --- чистая Windows (этап 6) ---
+# chromadb, torch, onnxruntime, torchvision импортируют msvcp140*.dll и
+# vcruntime140_threads.dll из «Распространяемого пакета Visual C++». У разработчика
+# он стоит, на чистой Windows может не стоять — и бэкенд падал бы на import chromadb.
+# Пакет кладёт DLL Microsoft рядом с python.exe (sys.prefix): Windows ищет их там
+# раньше System32. Проверка — build/check_dlls.py.
+msvc-runtime==14.44.35112

@@ -1,0 +1,25 @@
+# секреты
+.env
+secrets.json
+AgentRAG-data/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.pytest-tmp/
+
+# Node / Electron
+node_modules/
+app/out/
+app/dist/
+
+# Сборка: скачанный Python, git, модели и готовый exe — их делают скрипты build/
+build/downloads/
+build/runtime/
+build/pack/
+release/
+
+# Данные приложения при запуске из исходников (как AgentRAG-data рядом с exe)
+dev-data/

@@ -1,0 +1,42 @@
+# Сборка AgentRAG.exe (portable). Запуск: npm run dist (из папки app).
+# Перед этим: python build/make_runtime.py — встроенный Python, git, модели
+# и их упаковка в build/pack/runtime.7z.
+appId: org.electroniclabjournal.desktop
+productName: AgentRAG
+directories:
+  output: ../release
+files:
+  - out/**
+  - package.json
+asar: true
+
+extraResources:
+  # Встроенная среда — ОДНИМ архивом, а не 18 тыс. файлов: portable-exe
+  # распаковывает себя при каждом запуске, и с файлами окно появлялось через
+  # 132 с. Сам архив (runtime.7z) — не здесь, а в хвосте exe: его дописывает
+  # scripts/append-runtime.mjs, иначе он копировался бы в %TEMP% трижды за
+  # запуск (этап 6). main разворачивает его в AgentRAG-data/runtime один раз
+  # (app/src/main/runtime.ts). Что в архив не попадает — build/make_runtime.py.
+  - from: ../build/pack
+    to: .
+    filter:
+      - runtime.stamp
+      - 7zr.exe
+      - journal-report.jar
+  - from: ../backend/src
+    to: backend/src
+    filter:
+      - "**/*"
+      - "!**/__pycache__/**"
+
+# Внутри уже сжатый runtime.7z: второй раз его сжимать — долго при сборке и
+# долго при распаковке на каждом запуске, а места почти не выигрывает.
+compression: store
+
+win:
+  icon: assets/icon.ico   # рисуется кодом: assets/make_icon.py
+  target:
+    - target: portable
+      arch: [x64]
+portable:
+  artifactName: AgentRAG.exe

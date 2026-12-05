@@ -1,0 +1,7 @@
+# GigaAM — распознавание речи (этап 7). Ставится с --no-deps (build/make_runtime.py, шаг deps):
+# в его pyproject жёстко прописан onnxruntime==1.23.*, а docling работает на нашем 1.30.
+# Путь «torch → текст», которым мы пользуемся, onnxruntime не трогает. Остальные его
+# зависимости — в requirements.txt.
+# Коммит закреплён: бэкенд зовёт внутренний метод модели (_decode) — его поведение
+# должно быть тем, что проверено замером 06.10. На PyPI пакета нет — архив с GitHub.
+gigaam @ https://github.com/salute-developers/GigaAM/archive/7447938d791c4f3e643386ee22c33777004293a5.zip

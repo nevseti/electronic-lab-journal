@@ -1,0 +1,10 @@
+# Бэкенд не устанавливается пакетом: в exe и при разработке он запускается
+# встроенным Python с PYTHONPATH=backend/src (Dev/ARCHITECTURE.md, «Portable»).
+# Зависимости — requirements.txt (едут в exe) и requirements-dev.txt (тесты).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["slow: долгие тесты (docling с torch, запуск процесса)"]

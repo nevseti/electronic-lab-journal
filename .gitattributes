@@ -1,0 +1,13 @@
+# Во всём проекте переносы строк — LF, независимо от core.autocrlf у каждого
+# (у автора core.autocrlf=true). Бэкенд пишет заметки в LF, скрипты — тоже.
+* text=auto eol=lf
+# Скрипты PowerShell и cmd Windows читает и с LF, но cmd-файлы надёжнее в CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+# Бинарное — как есть
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.docx binary
